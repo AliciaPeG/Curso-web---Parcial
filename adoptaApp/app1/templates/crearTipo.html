@@ -10,7 +10,19 @@
     	<form method="POST" action="{% url 'app1:registrarTipo' %}">
         	{% csrf_token %}
 			<!--PREGUNTA 2 - CREACION DEL FORMULARIO PARA CREAR TIPOS DE MASCOTAS-->
-        
+			<div>
+				<label>Ingrese tipo de mascota:</label> &ensp;
+				<input type="text" name="nombreTipo">
+			</div>
+			<div>
+				<label>Ingrese descripcion del tipo de mascota:</label>&ensp;
+				<input type="text" name="descripcionTipo">
+			</div>
+			<br>
+			<div>
+				<input type="submit" value="Registrar">
+			</div>
+
 			<!--FIN DE CODIGO - OBSERVAR QUE EL ATRIBUTO ACTION DEL FORMULARIO YA SE ENCUENTRA CONFIGURADO-->
       	</form>
     </div>

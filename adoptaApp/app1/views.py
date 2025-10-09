@@ -7,9 +7,13 @@ from django.urls import reverse
 # Create your views here.
 def home(request):
     # PREGUNTA 1 - COMPLETAR LA CARGA DE LA INFORMACION DE LA BASE DE DATOS
-
+    tipos = TipoMascota.objects.all()
+    mascotas = Mascota.objects.all()
     # PASAR LAS VARIABLES DE CONTEXTO DENTRO DE LA FUNCION RENDER
-    return render(request, 'home.html')
+    return render(request, 'home.html',{
+        'mascotas': mascotas,
+        'tipos': tipos
+    })
 
 def buscar(request):
     tipos = TipoMascota.objects.all()
@@ -56,10 +60,13 @@ def crearTipo(request):
 def registrarTipo(request):
     # PREGUNTA 2 - INICIO DEL CODIGO
     # DEBE CAPTURAR LOS DATOS QUE VIENEN DEL FORMULARIO
+    nombreTipo = request.POST.get('nombreTipo')
+    descripcionTipo = request.POST.get('descripcionTipo')
+
     # CREAR EL OBJETO DE LA CLASE TipoMascota
-
-
+    TipoMascota.objects.create(nombre=nombreTipo,descripcion=descripcionTipo)
     # PREGUNTA 2 - FIN DEL CODIGO
+
     return HttpResponseRedirect(reverse('app1:home'))
 
 
@@ -87,12 +94,21 @@ def detalleMascota(request, idMascota):
     if request.method == "POST" and mascota.estado == "Disponible":
         # INICIO DEL CODIGO
         # OBTENER DATOS DEL ADOPTANTE
+        nombreAdopt = request.POST.get('nombre')
+        emailAdopt = request.POST.get('email') 
+        telefonoAdopt = request.POST.get('telefono')
+        fecha = datetime.now().strftime("%d/%m/%Y %H:%M")
+
         # CREAR OBJETO DE LA CLASE Persona
+        persona = Persona.objects.create(nombre=nombreAdopt,email=emailAdopt,telefono=telefonoAdopt)
+
         # CREAR EL OBJETO ADOPCION, REVISAR LOS ATRIBUTOS DE LA CLASE
+        Adopcion.objects.create(mascota=mascota,persona=persona,fecha_adopcion=fecha)
+
         # ACTUALIZAR EL ESTADO DEL OBJETO mascota A "Adoptado"
-
-
-
+        mascota.estado = "Adoptado"
+        mascota.save()
+        
         # FIN DEL CODIGO
         # NO MODIFICAR EL RETURN DE LA PARTE FINAL
         return HttpResponseRedirect(reverse("app1:detalleMascota", args=[mascota.id]))

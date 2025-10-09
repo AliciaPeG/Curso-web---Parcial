@@ -7,17 +7,28 @@
     <thead class="table-primary">
       <tr>
         <!--PREGUNTA 4 - CREAR EL ENCABEZADO DE LA TABLA DE LA LISTA DE ADOPTANTES-->
-
-
-
-        
+        <th>Mascota</th>
+        <th>Adoptante</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Fecha</th>        
       </tr>
     </thead>
     <tbody>
 
       <!--PREGUNTA 4 - CREAR EL CUERPO DE LA TABLA CON LOS DATOS DE LOS ADOPTANTES-->
       <!--REVISAR EL SITIO WEB : https://afsegovia.pythonanywhere.com/ PARA EL DESARROLLO DE LA LISTA DE ADOPTANTES-->
-
+      {% for adopc in adopciones %}
+        {% with masc=adopc.mascota adopt=adopc.persona %}
+          <tr>
+            <td> {{masc.nombre}} </td>
+            <td> {{adopt.nombre}} </td>
+            <td> {{adopt.email}} </td>
+            <td> {{adopt.telefono}} </td>
+            <td> {{adopc.fecha_adopcion}} </td>
+          </tr>
+        {%  endwith %}
+      {% endfor %}
     </tbody>
   </table>
 {% endblock %}
